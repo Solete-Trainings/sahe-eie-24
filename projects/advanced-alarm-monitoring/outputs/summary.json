@@ -1,0 +1,10 @@
+{
+  "records": 120,
+  "pressure_invalid": 1,
+  "temperature_invalid": 1,
+  "high_enter": 2,
+  "high_clear": 2,
+  "data_invalid": 2,
+  "data_recovered": 2,
+  "event_count": 8
+}

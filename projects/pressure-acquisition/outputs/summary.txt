@@ -1,0 +1,15 @@
+FICTIONAL PT-201 TRAINING DATA
+Frames: 60
+Good: 54
+Invalid: 6
+Calibration slope: 0.631313 bar/mA
+Intercept: -2.601010 bar gauge
+Nominal check MAE: 0.03484 bar
+Corrected check MAE: 0.00868 bar
+quality
+GOOD              54
+OUT_OF_RANGE       2
+MISSING_SIGNAL     1
+NON_NUMERIC        1
+WRONG_TAG          1
+BAD_FORMAT         1

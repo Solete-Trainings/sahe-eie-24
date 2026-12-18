@@ -1,0 +1,10 @@
+SIMULATED DATA — classroom only
+Total rows: 120
+Valid rows: 118
+Invalid rows: 2
+Minimum: 23.94 °C
+Maximum: 38.06 °C
+Mean: 31.18 °C
+Sample SD: 4.14 °C
+Trend slope: 0.118 °C/s
+Readings at or above 35 °C: 30

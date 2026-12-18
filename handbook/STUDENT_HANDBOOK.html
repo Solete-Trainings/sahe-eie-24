@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Python for Instrumentation Engineering — Solete</title>
+  
+  <style>
+  :root{color-scheme:light;--navy:#172e40;--blue:#215c83;--amber:#d99a29;--ink:#223746;--line:#cbd9e3}*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}body{margin:0;background:#edf2f6;color:var(--ink);font:17px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:break-word;word-break:normal}main{max-width:920px;margin:auto;padding:16px 20px 48px;background:white;border-top:6px solid var(--amber)}h1,h2,h3{color:var(--navy);line-height:1.25}h1{font-size:clamp(26px,5vw,42px);letter-spacing:-.02em;margin-top:8px}h2{margin-top:32px;border-bottom:2px solid var(--line);padding-bottom:8px;font-size:clamp(22px,4vw,29px)}h3{font-size:20px;margin-top:24px}a{color:#1b5b85;text-underline-offset:2px}pre{background:var(--navy);color:#eaf4fa;padding:14px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;font:14px/1.65 Consolas,Menlo,monospace}code{font-family:Consolas,Menlo,monospace;background:#e7eff6;padding:2px 4px;border-radius:4px;overflow-wrap:anywhere;font-size:.9em}pre code{background:transparent;padding:0;color:inherit;font-size:inherit}nav{background:#ecf3f8;padding:12px 16px;border:1px solid var(--line);border-radius:10px}nav ul{padding-left:22px}nav li{margin:7px 0}p{margin:12px 0}strong{color:#173c58}blockquote{margin:10px 0;border-left:4px solid var(--amber);padding:8px 12px;background:#fff4db}ul,ol{padding-left:24px}img{max-width:100%;height:auto}table{border-collapse:collapse;display:block;overflow-x:auto}th,td{padding:8px;border:1px solid #d2dde6;text-align:left}footer{background:var(--navy);color:white;padding:18px;margin-top:32px;border-radius:8px;font-size:14px}@media(max-width:440px){main{padding:10px 12px 36px}body{font-size:17px}pre{font-size:13.5px}}@media print{body{background:white;font-size:11pt}main{border:0;max-width:none;padding:0}nav{display:none}pre{color:black;background:#eee}}
+  </style>
+</head>
+<body><main>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#student-handbook--python-for-instrumentation-engineering"
+id="toc-student-handbook--python-for-instrumentation-engineering">Student
+Handbook — Python for Instrumentation Engineering</a>
+<ul>
+<li><a href="#1-why-learn-python-as-an-instrumentation-engineer"
+id="toc-1-why-learn-python-as-an-instrumentation-engineer">1. Why learn
+Python as an instrumentation engineer?</a></li>
+<li><a href="#2-prepare-your-computer"
+id="toc-2-prepare-your-computer">2. Prepare your computer</a></li>
+<li><a href="#3-first-program-values-variables-and-units"
+id="toc-3-first-program-values-variables-and-units">3. First program:
+values, variables and units</a></li>
+<li><a href="#4-decisions-if-elif-else"
+id="toc-4-decisions-if-elif-else">4. Decisions: if, elif, else</a></li>
+<li><a href="#5-repetition-and-collections"
+id="toc-5-repetition-and-collections">5. Repetition and
+collections</a></li>
+<li><a href="#6-functions-modules-and-errors"
+id="toc-6-functions-modules-and-errors">6. Functions, modules and
+errors</a></li>
+<li><a href="#7-work-with-data-files-statistics-and-plots"
+id="toc-7-work-with-data-files-statistics-and-plots">7. Work with data
+files, statistics and plots</a></li>
+<li><a href="#8-core-project-temperature-analyzer"
+id="toc-8-core-project-temperature-analyzer">8. Core project:
+Temperature Analyzer</a></li>
+<li><a href="#9-core-project-virtual-pressure-acquisition"
+id="toc-9-core-project-virtual-pressure-acquisition">9. Core project:
+Virtual Pressure Acquisition</a></li>
+<li><a href="#10-core-project-instrupulse-x"
+id="toc-10-core-project-instrupulse-x">10. Core project: InstruPulse
+X</a></li>
+<li><a href="#11-think-like-a-developer-classes-testing-and-debugging"
+id="toc-11-think-like-a-developer-classes-testing-and-debugging">11.
+Think like a developer: classes, testing and debugging</a></li>
+<li><a href="#12-continue-learning-and-build-a-portfolio"
+id="toc-12-continue-learning-and-build-a-portfolio">12. Continue
+learning and build a portfolio</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1
+id="student-handbook--python-for-instrumentation-engineering">Student
+Handbook — Python for Instrumentation Engineering</h1>
+<p><strong>Training offered by Solete, Vijayawada</strong><br />
+<strong>Siddhartha Academy of Higher Education, Electronics and
+Instrumentation Engineering, 2024 batch</strong><br />
+<strong>Trainer: Aryan Karthikk | <a
+href="mailto:askk.pro@gmail.com">askk.pro@gmail.com</a></strong><br />
+Code repository: <a
+href="https://github.com/Solete-Trainings/sahe-eie-24">github.com/Solete-Trainings/sahe-eie-24</a></p>
+<h2 id="1-why-learn-python-as-an-instrumentation-engineer">1. Why learn
+Python as an instrumentation engineer?</h2>
+<p>Imagine a factory with a tank, motor, pipeline and temperature
+sensor. An engineer wants to know the current measurements, whether they
+are trustworthy, whether a value is outside a configured range, how it
+is changing and what happened earlier. A computer application can help
+answer these questions.</p>
+<p>A sensor detects a quantity; a transmitter converts or communicates a
+measurement; acquisition brings recorded measurements into a computer;
+software validates, scales, analyzes, stores and visualizes them.
+Engineering decisions still depend on correct units, equipment
+specifications, calibrated reference instruments and safety
+requirements. Software is not a substitute for those requirements.</p>
+<p>Our three core projects use fictional data: temperature logs,
+current-to-pressure acquisition and a simulated plant dashboard. The
+purpose is to learn programming through examples you understand, not to
+operate real industrial equipment.</p>
+<p><strong>Learning outcome:</strong> you should be able to read
+existing code, change input values, predict output, execute and test a
+program, explain data quality and build a small application
+independently.</p>
+<h2 id="2-prepare-your-computer">2. Prepare your computer</h2>
+<h3 id="install-python-and-open-the-project">Install Python and open the
+project</h3>
+<p>Install Python 3.10 or later from <a
+href="https://www.python.org/downloads/">python.org</a> if not already
+installed. On Windows, choose the installer option that adds Python to
+PATH. VS Code is a convenient text editor; its Python extension helps
+choose the interpreter. Python can also run without the extension.</p>
+<p>Download the repository using GitHub's <strong>Code → Download
+ZIP</strong>, extract it to a writable folder and open the desired
+project folder with <strong>File → Open Folder</strong>. Do not run code
+from inside the ZIP. In VS Code, choose <strong>Terminal → New
+Terminal</strong>.</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>python <span class="op">--</span>version</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dir</span></span></code></pre></div>
+<p>The first command identifies your Python version. The second lists
+the files in the terminal's current folder; verify that the script you
+plan to run is present. If <code>python</code> is unrecognized on
+Windows, try <code>py --version</code> and use <code>py</code> in place
+of <code>python</code>. If neither works, install Python, reopen VS
+Code, and check again.</p>
+<h3 id="virtual-environments-and-packages">Virtual environments and
+packages</h3>
+<p>A virtual environment isolates a project's installed libraries.
+Create one <strong>inside the folder you are working on</strong>:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>python <span class="op">-</span>m venv <span class="op">.</span><span class="fu">venv</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\Activate<span class="op">.</span><span class="fu">ps1</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>python <span class="op">-</span>m pip <span class="op">--</span>version</span></code></pre></div>
+<p>If PowerShell blocks activation, do not change computer security
+policies. Instead invoke <code>.\.venv\Scripts\python.exe</code>
+directly in every command. On macOS/Linux, activate with
+<code>source .venv/bin/activate</code>. If only the Windows launcher
+works, use <code>py -m venv .venv</code>.</p>
+<p>A module is a Python file or library that supplies reusable
+definitions. Standard-library modules (csv, math, statistics, sqlite3,
+unittest) ship with Python. Third-party packages (NumPy, pandas,
+Matplotlib, SciPy, JupyterLab) are installed separately.</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>python <span class="op">-</span>m pip install <span class="op">-</span>r requirements<span class="op">.</span><span class="fu">txt</span></span></code></pre></div>
+<p>Run this only in a project folder that requires those packages. If
+college internet is unavailable or pip reports a connection failure, use
+the standard-Python version supplied with the temperature and pressure
+projects. InstruPulse X, the mini-project, and the foundation examples
+need no third-party installation. If a program is running a server, stop
+it with Ctrl+C before closing the terminal.</p>
+<h2 id="3-first-program-values-variables-and-units">3. First program:
+values, variables and units</h2>
+<p>Open <a
+href="../learning/01_first_program.py">01_first_program.py</a>. A
+variable names a value; assignment uses one equals sign. The function
+print displays text and numbers.</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>sensor <span class="op">=</span> <span class="st">&quot;TT-101&quot;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>temperature_c <span class="op">=</span> <span class="fl">32.0</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>sensor<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>temperature_c<span class="sc">:.1f}</span><span class="ss"> °C&quot;</span>)</span></code></pre></div>
+<p>Output: TT-101: 32.0 °C. Strings are text, integers are whole
+numbers, float values represent real-valued measurements, and Boolean
+values are True or False. A missing value may be represented by None; it
+is not the number zero. Python is case-sensitive. The f-string formats a
+value to one decimal place without changing the underlying number.</p>
+<p>Try changing 32.0 to 42.5; save (Ctrl+S), then run
+<code>python 01_first_program.py</code>. Predict the result before
+running.</p>
+<h3 id="arithmetic">Arithmetic</h3>
+<p>Python uses +, -, *, /; ** raises to a power; % returns remainder; //
+is floor division. Parentheses specify calculation order. Always include
+units in displayed engineering values. Do not confuse pressure with
+current.</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>current_ma <span class="op">=</span> <span class="fl">12.0</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>pressure_bar_g <span class="op">=</span> (current_ma <span class="op">-</span> <span class="dv">4</span>) <span class="op">*</span> <span class="dv">10</span> <span class="op">/</span> <span class="dv">16</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Pressure: </span><span class="sc">{</span>pressure_bar_g<span class="sc">:.2f}</span><span class="ss"> bar gauge&quot;</span>)</span></code></pre></div>
+<p>The result is 5.00 bar gauge. A pressure transmitter configured for
+0–10 bar gauge uses a current span of 16 mA. 4 mA maps to 0 bar gauge
+(live zero), 20 mA maps to 10 bar gauge. At 8, 12 and 16 mA the values
+are 2.5, 5.0 and 7.5 bar gauge. The general mapping is lower engineering
+range + (current − lower current)/(upper current − lower current) ×
+engineering range span. Use the correct configured engineering range for
+each instrument.</p>
+<h2 id="4-decisions-if-elif-else">4. Decisions: if, elif, else</h2>
+<p>Conditions compare values. Equality uses ==; != tests inequality;
+&lt;, &lt;=, &gt; and &gt;= compare numbers. The operators and, or and
+not combine conditions. Indentation is part of Python syntax: use four
+spaces consistently.</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>temperature_c <span class="op">=</span> <span class="fl">42.5</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>limit <span class="op">=</span> <span class="fl">40.0</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">not</span> <span class="dv">0</span> <span class="op">&lt;=</span> temperature_c <span class="op">&lt;=</span> <span class="dv">100</span>:</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;INVALID&quot;</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> temperature_c <span class="op">&gt;=</span> limit:</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;HIGH&quot;</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;NORMAL&quot;</span>)</span></code></pre></div>
+<p>Input validity must be checked first. A 120 °C reading may be outside
+this classroom example's stated range, although other instruments can
+validly measure it. HIGH is a valid reading at or above this configured
+threshold; INVALID means no acceptable engineering measurement. A status
+in this educational program is not a safety interlock.</p>
+<p>In <a href="../learning/03_conditions.py">03_conditions.py</a>, try
+32, 40, 42.5 and 150. Expect NORMAL, HIGH, HIGH and INVALID. The
+threshold boundary is inclusive.</p>
+<h2 id="5-repetition-and-collections">5. Repetition and collections</h2>
+<p>A list stores multiple items in order. Python indexing begins at
+zero. A dictionary maps a key to a value; its names make a record easier
+to understand. A tuple is an ordered collection that cannot be changed
+in place. A set stores distinct hashable values.</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>readings <span class="op">=</span> [<span class="dv">30</span>, <span class="dv">35</span>, <span class="dv">42</span>, <span class="dv">40</span>]</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>high_count <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> reading <span class="kw">in</span> readings:</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> reading <span class="op">&gt;=</span> <span class="dv">40</span>:</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>        high_count <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(high_count)</span></code></pre></div>
+<p>Output: 2. A for loop reads each item in turn. A while loop repeats
+while a condition remains true; ensure it can eventually stop. Use
+<code>range(5)</code> when you want the integers 0–4. Avoid mixing
+different physical units in a numerical average.</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>record <span class="op">=</span> {<span class="st">&quot;tag&quot;</span>: <span class="st">&quot;PT-201&quot;</span>, <span class="st">&quot;current_ma&quot;</span>: <span class="dv">12</span>, <span class="st">&quot;pressure_bar_g&quot;</span>: <span class="dv">5</span>}</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(record[<span class="st">&quot;tag&quot;</span>], record[<span class="st">&quot;pressure_bar_g&quot;</span>])</span></code></pre></div>
+<p>Try <a href="../learning/04_loops.py">04_loops.py</a> and <a
+href="../learning/05_collections.py">05_collections.py</a>. Add a new
+measurement record and inspect its fields.</p>
+<h2 id="6-functions-modules-and-errors">6. Functions, modules and
+errors</h2>
+<p>A function performs a task and can return a result. Parameters are
+the inputs. Isolate validation and scaling into functions so the same
+logic can be tested and reused.</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> isfinite</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> scale_pressure(current_ma):</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> isfinite(current_ma) <span class="kw">or</span> <span class="kw">not</span> <span class="dv">4</span> <span class="op">&lt;=</span> current_ma <span class="op">&lt;=</span> <span class="dv">20</span>:</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">&quot;Invalid classroom signal&quot;</span>)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (current_ma <span class="op">-</span> <span class="dv">4</span>) <span class="op">*</span> <span class="dv">10</span> <span class="op">/</span> <span class="dv">16</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(scale_pressure(<span class="fl">12.0</span>))</span></code></pre></div>
+<p><code>return</code> passes a result back to the caller; print merely
+displays something. An exception indicates a problem. Try converting
+text with float and catch expected exceptions rather than letting
+malformed data stop the entire application.</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>raw <span class="op">=</span> <span class="st">&quot;12&quot;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    current <span class="op">=</span> <span class="bu">float</span>(raw)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    result <span class="op">=</span> scale_pressure(current)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">ValueError</span>:</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;INVALID&quot;</span>)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(result)</span></code></pre></div>
+<p>Run <a href="../learning/06_functions.py">06_functions.py</a> and <a
+href="../learning/07_exceptions.py">07_exceptions.py</a>. Try empty
+text, 22, 4, 20 and nonfinite values. In real acquisition, missing,
+invalid, overrange and diagnostic information may require different
+policies. Never silently convert invalid data to zero or clamp it
+without a documented reason.</p>
+<p><code>if __name__ == "__main__":</code> means the block runs only
+when the file is executed directly. Functions above it can be imported
+and tested independently. This pattern appears throughout the project
+code.</p>
+<h2 id="7-work-with-data-files-statistics-and-plots">7. Work with data
+files, statistics and plots</h2>
+<p>A CSV is a text table: its first row usually names columns; every
+later row is a record. Use Python's standard csv module to read fields
+rather than manually splitting a general CSV by commas (quoted fields
+can contain commas). pathlib helps locate files relative to a script
+rather than assuming a particular working directory.</p>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>path <span class="op">=</span> Path(<span class="st">&quot;data/temperature.csv&quot;</span>)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> path.<span class="bu">open</span>(encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>, newline<span class="op">=</span><span class="st">&quot;&quot;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> row <span class="kw">in</span> csv.DictReader(<span class="bu">file</span>):</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(row)</span></code></pre></div>
+<p>Open the learning folder when running this example. The with
+statement automatically closes the file. DictReader produces
+dictionaries; data initially arrives as text, so conversion and
+validation matter.</p>
+<p>Statistics turn measurements into useful summaries: count, minimum,
+maximum, mean, standard deviation. Mean is sum divided by count. Sample
+standard deviation estimates spread from a sample; population standard
+deviation describes spread of the selected full collection. Temperature
+Analyzer reports sample SD; InstruPulse X reports population SD. Do not
+compare their SD values without checking the definition. Invalid
+readings are excluded from numerical summaries but counted in quality
+summaries.</p>
+<p>Run <a
+href="../learning/08_csv_and_statistics.py">08_csv_and_statistics.py</a>.
+Its source data contains four valid values 30, 35, 42, 40, plus two
+invalid entries; expect mean 36.75 °C. Change an existing value (save
+and rerun), then restore it. In a trend plot, x is time or sample order
+and y is measurement with its unit. Missing data should be a gap; zero
+is a meaningful measurement, not a placeholder.</p>
+<p>NumPy works efficiently with arrays, pandas works with tables,
+Matplotlib draws charts, SciPy provides scientific algorithms. Use these
+tools after mastering the standard-library examples. The supplied
+notebooks are optional; open JupyterLab from the appropriate project
+directory using <code>python -m jupyter lab</code> after installing the
+project requirements.</p>
+<h2 id="8-core-project-temperature-analyzer">8. Core project:
+Temperature Analyzer</h2>
+<p><a href="../projects/temperature-analyzer/README.md">Open project
+files</a>. The supplied dataset contains 120 timestamped TT-101
+measurements. The CLI validates the classroom 0–100 °C range, computes
+statistics, counts observations at or above 35 °C and saves a
+report.</p>
+<p>No internet: <code>python offline_temperature_lab.py</code>. With
+dependencies installed: <code>python analyze.py</code>. Compare
+<code>outputs_offline/</code> or <code>outputs/</code> as appropriate.
+The offline alternative prints and writes statistics but does not
+regenerate charts.</p>
+<p>Baseline: 120 rows, 118 valid, 2 invalid, 23.94–38.06 °C, mean 31.18
+°C, sample SD 4.14 °C and 30 readings at or above 35 °C. Change the
+threshold from the command line using <code>--threshold 34</code> and
+<code>--threshold 36</code>. A lower threshold cannot reduce the count
+for unchanged valid input. Open the supplied chart to interpret the
+increasing trend. Change a valid temperature in the CSV, run again and
+explain the changed result. Keep baseline or restore the changed input
+after testing.</p>
+<h2 id="9-core-project-virtual-pressure-acquisition">9. Core project:
+Virtual Pressure Acquisition</h2>
+<p><a href="../projects/pressure-acquisition/README.md">Open project
+files</a>. A simulated text frame contains timestamp, instrument tag and
+measured current. The application reads 60 frames, checks their format,
+identity and range, then calculates pressure. It also fits a linear
+correction using five fictional reference pairs and evaluates it using
+four separate check points. Scaling maps one range to another;
+calibration relates a measured response to reference readings. A fitted
+correction is not a real calibration certificate.</p>
+<p>Run <code>python offline_pressure_lab.py</code> without dependencies
+or <code>python acquire_calibrate.py</code> when packages are installed.
+Inspect the correct output directory. The original dataset has 54 good
+frames and six invalid frames. Nominal verification MAE is 0.03484 bar;
+fitted verification MAE is 0.00868 bar. MAE is the average absolute
+error on the check points. The improvement is specific to the fictional
+data.</p>
+<p>Try the supplied first line
+<code>2026-12-17T11:15:00,PT-201,7.302</code>. Change only current to
+12.0 and rerun: nominal 5.00 bar gauge, corrected approximately 4.975.
+Change to 22.0: OUT_OF_RANGE and no calculated pressure. Change tag to
+PT-999 with 12 mA: WRONG_TAG. Restore original first line and rerun. Do
+not regenerate data until manual edits are finished.</p>
+<h2 id="10-core-project-instrupulse-x">10. Core project: InstruPulse
+X</h2>
+<p><a href="../projects/instrupulse-x/README.md">Open project files</a>.
+This is a complete local web application with Python server, SQLite
+database, HTML, CSS and JavaScript. The UI sends values to the Python
+backend. Python checks raw inputs, applies pressure scaling and stores
+each snapshot — four instrument readings — in SQLite. The other pages
+query the data and display graphs, summaries and reports.</p>
+<p>Open its own project folder. Run <code>python app.py</code> and keep
+terminal running. Visit <code>http://localhost:8000</code> in the
+browser. Do not open index.html directly. If 8000 is busy, use
+<code>python app.py --port 8001</code> at a new terminal and visit
+localhost:8001. No pip install is needed.</p>
+<p>Five pages: Mission Control introduces the project; Plant Simulator
+edits values and thresholds; Live Dashboard shows latest saved readings;
+Analytics shows statistics and history; Reports builds a summary and
+exports a CSV.</p>
+<p>A fresh database contains six demo snapshots. Use five core tests in
+<a href="TEST_SCENARIOS.md">test scenarios</a>. Baseline 32 °C, 12 mA,
+62 L/min, 78%; raise temperature to 42.5 °C; try pressure 22 mA; update
+temperature high limit to 45 °C and save 42.5 °C again; generate ten
+Rising temperature snapshots. Each manual test uses the Set normal
+example button first and changes one value. Existing historical statuses
+retain the limit saved with that record. Stop and reopen the app to
+verify saved readings persist. The database is generated locally in
+data/instrupulse.sqlite3; do not share personal or production sensor
+data.</p>
+<h2 id="11-think-like-a-developer-classes-testing-and-debugging">11.
+Think like a developer: classes, testing and debugging</h2>
+<p>A class combines state (attributes) and behaviour (methods). Example:
+<a href="../learning/09_sensor_class.py">09_sensor_class.py</a> stores a
+sensor tag and a high limit. An object is a specific instance. Not every
+script needs classes: begin with functions, use classes when they help
+organize several related responsibilities.</p>
+<p>A database stores structured information beyond the lifetime of a
+program. SQLite is a database file and is part of standard Python.
+Insert parameterized values with question-mark placeholders instead of
+building SQL strings. The example <a
+href="../learning/10_sqlite_history.py">10_sqlite_history.py</a> creates
+a local learning_history.sqlite3 file; running twice adds two rows.</p>
+<p>Testing is checking observed results against expected results. Begin
+with known inputs (4, 12, 20 mA), boundaries (3.9, 20.1 mA), invalid
+data and repeatability. Unit tests isolate a function; integration tests
+verify components together; manual scenario tests verify a user
+workflow. Assertions compare actual and expected. Run
+<code>python 11_test_scaling.py</code> in the learning folder.
+Temporarily change the formula, run tests, then restore it.</p>
+<p>Debug using the error message and traceback: read the last line,
+locate the referenced file and line, check variables with print or a
+breakpoint, and make one change at a time. Typical issues: wrong
+terminal folder, forgotten save, indentation, variable name typo,
+missing library, incorrect interpreter, output file locked by Excel,
+port already occupied. Do not repeatedly install packages when there is
+no internet; choose the offline route.</p>
+<h2 id="12-continue-learning-and-build-a-portfolio">12. Continue
+learning and build a portfolio</h2>
+<p>Take the <a href="../mini-projects/tank-level-monitor/README.md">Tank
+Level Monitor mini-project</a> and extend it from one sensor to two.
+Keep units explicit. Make lower and upper limits configurable and test
+boundary equality. Use CSV and then SQLite. Build a small dashboard only
+after the calculations and data quality tests work.</p>
+<p>When comfortable, learn sampling rate, Nyquist frequency, moving
+averages, filters, FFT and signal interpretation using the <a
+href="../projects/advanced-vibration-dsp/README.md">vibration DSP
+project</a>. Next learn persistence, hysteresis and separate quality
+events using the <a
+href="../projects/advanced-alarm-monitoring/README.md">alarm monitoring
+project</a>. Future topics include simulated serial protocols, APIs,
+embedded systems, time-series databases, web dashboards, anomaly
+detection and predictive maintenance. Real instrumentation work requires
+supervision and equipment-specific validation.</p>
+<p>Follow <a href="FURTHER_LEARNING.md">Further learning</a> and <a
+href="SUBMISSION_GUIDE.md">Submission guide</a>. Keep your own
+experiments; use fictional data, avoid committing credentials or local
+databases, document limitations and show repeatable test evidence.</p>
+<p><strong>Remember:</strong> read → predict → edit → save → run →
+observe → explain. A good engineer understands not just what a program
+prints, but why.</p>
+<footer>Solete, Vijayawada · SAHE EIE 2024 batch · Aryan Karthikk · askk.pro@gmail.com</footer></main></body>
+</html>

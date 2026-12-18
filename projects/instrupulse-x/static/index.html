@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InstruPulse X — Virtual Plant Lab</title><link rel="stylesheet" href="/style.css"><link rel="icon" href="/favicon.svg"></head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><div class="mark"><span></span><i></i></div><div><b>INSTRUPULSE <em>X</em></b><small>Virtual plant lab</small></div></div>
+  <nav aria-label="Application pages">
+    <a href="#home" data-page="home"><span class="nav-icon">⌂</span> Mission Control</a>
+    <a href="#simulator" data-page="simulator"><span class="nav-icon">⊕</span> Plant Simulator</a>
+    <a href="#dashboard" data-page="dashboard"><span class="nav-icon">▦</span> Live Dashboard</a>
+    <a href="#analytics" data-page="analytics"><span class="nav-icon">⌁</span> Analytics</a>
+    <a href="#reports" data-page="reports"><span class="nav-icon">▤</span> Reports</a>
+  </nav>
+  <div class="sidefoot"><span class="dot"></span><strong>Simulation mode</strong><p>Local Python + SQLite<br>Classroom use only</p></div>
+</aside>
+<main>
+  <header class="topbar"><div><span class="eyebrow">PYTHON FOR INSTRUMENTATION</span><h1 id="page-title">Mission Control</h1></div><div class="top-actions"><span class="connection" id="connection"><span class="dot"></span> Connecting</span><button class="ghost" id="refresh">↻ Refresh</button></div></header>
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+
+  <section id="home" class="page">
+    <div class="hero"><div class="hero-copy"><span class="eyebrow">SMART INDUSTRIAL MONITORING</span><h2>Sense.<br>Analyze.<br><span>Visualize.</span></h2><p>Become a virtual plant engineer. Adjust four simulated instruments, record readings in SQLite, and turn measurements into meaningful engineering observations.</p><a class="primary button" href="#simulator">Start the experiment <span>→</span></a><div class="hero-note">No hardware or internet connection needed.</div></div><img src="/assets/plant.jpg" alt="Illustration of an industrial monitoring station with pipes and a display"></div>
+    <div class="section-head"><h2>Meet the instruments</h2><p>Four configured inputs, four engineering quantities.</p></div>
+    <div class="sensor-grid" id="home-sensors"></div>
+    <div class="panel operation"><h2>How to operate InstruPulse X</h2><div class="flow">
+      <div><span>01</span><b>Enter</b><small>Change values in Plant Simulator.</small></div><i>→</i>
+      <div><span>02</span><b>Save</b><small>Python validates and stores a snapshot.</small></div><i>→</i>
+      <div><span>03</span><b>Observe</b><small>Dashboard and Analytics read the saved data.</small></div><i>→</i>
+      <div><span>04</span><b>Report</b><small>Export evidence and explain your result.</small></div>
+    </div><div class="info">This is a simplified classroom simulator. The readings, thresholds, and scenarios do not represent physical plant behaviour or safety limits.</div></div>
+  </section>
+
+  <section id="simulator" class="page" hidden>
+    <p class="lead">Enter a snapshot of four simulated sensor readings. Save it, then see what changes on the dashboard.</p>
+    <div class="sim-layout">
+      <article class="panel"><div class="section-head compact"><div><h2>Measurement input</h2><p>Set the raw signal or engineering value.</p></div><span class="badge good">Manual input</span></div>
+        <form id="snapshot-form"><div id="measurement-fields" class="fields"></div><div class="info"><b>Pressure scaling:</b> (current − 4) × 10 ÷ 16 = pressure in bar gauge. Outside 4–20 mA is invalid for this lab. Leave a field blank to simulate a missing reading.</div>
+          <div class="form-actions"><button type="submit" class="primary">Save snapshot to database</button><button type="button" id="fill-normal" class="ghost">Set normal example</button></div>
+        </form>
+      </article>
+      <article class="panel"><div class="section-head compact"><div><h2>Threshold settings</h2><p>High if valid value ≥ configured limit.</p></div></div><form id="config-form"><div id="limit-fields" class="fields"></div><button type="submit" class="primary wide">Save high limits</button></form><p class="fine">New limits apply to future snapshots. Historical readings retain the limit used when they were saved.</p></article>
+    </div>
+    <article class="panel"><div class="section-head compact"><div><h2>Generate a scenario</h2><p>Create a small dataset to practice analytics. Values are illustrative, not a physics model.</p></div></div>
+      <form id="scenario-form" class="scenario-form"><label>Scenario<select id="scenario"><option value="normal">Normal readings</option><option value="heating">Rising temperature</option><option value="pressure">Rising pressure</option><option value="fault">Invalid pressure signal (22 mA)</option></select></label><label>Snapshots<input type="number" id="scenario-count" min="1" max="30" value="10" required></label><button type="submit" class="primary">Generate and save</button></form>
+    </article>
+  </section>
+
+  <section id="dashboard" class="page" hidden>
+    <div class="section-head compact"><div><p class="lead">Latest recorded measurements and recent trends.</p><p id="latest-time" class="fine"></p></div><a class="primary button" href="#simulator">+ Add readings</a></div>
+    <div class="sensor-grid" id="dashboard-cards"></div>
+    <div class="dashboard-layout">
+      <article class="panel"><div class="section-head compact"><div><h2>Recent trend</h2><p>Last 30 saved snapshots. Gaps indicate invalid readings.</p></div><select id="dashboard-sensor" aria-label="Dashboard chart instrument"></select></div><canvas id="dashboard-chart" role="img" aria-label="Trend of recent recorded readings and historical high limits"></canvas><div class="legend"><span><i class="legend-line blue"></i> Valid measurement</span><span><i class="legend-line amber"></i> High limit at save</span><span><i class="legend-dot"></i> Invalid gaps</span></div></article>
+      <article class="panel"><h2>Current observations</h2><p class="fine">Based on the latest saved snapshot.</p><div id="observations" class="observations"></div><a class="textlink" href="#analytics">Explore historical data →</a></article>
+    </div>
+    <div class="panel"><div class="section-head compact"><div><h2>Data record</h2><p>SQLite remembers readings when you close and reopen the app.</p></div></div><div class="quickstats" id="dashboard-counts"></div></div>
+  </section>
+
+  <section id="analytics" class="page" hidden>
+    <p class="lead">Investigate measurements over time. Compare valid values, high readings and data-quality problems.</p>
+    <article class="panel filters"><label>Instrument<select id="analytics-sensor"></select></label><label>Snapshot window<select id="analytics-limit"><option value="20">Latest 20</option><option value="50">Latest 50</option><option value="200" selected>Latest 200</option><option value="500">Latest 500</option><option value="5000">Latest 5,000</option></select></label><div id="analytics-scope" class="fine"></div></article>
+    <div class="stat-grid" id="analytics-stats"></div>
+    <article class="panel"><div class="section-head compact"><div><h2 id="analytics-title">History</h2><p>Snapshots in recorded order; thresholds correspond to each saved reading.</p></div></div><canvas id="analytics-chart" role="img" aria-label="Historical instrument trend and saved limits"></canvas><div class="legend"><span><i class="legend-line blue"></i> Measurement</span><span><i class="legend-line amber"></i> Saved high limit</span></div></article>
+    <article class="panel"><div class="section-head compact"><div><h2>Recorded measurements</h2><p id="table-count" class="fine"></p></div></div><div class="table-wrap"><table><thead><tr><th>Snapshot</th><th>Local time</th><th>Raw input</th><th>Engineering value</th><th>Limit at save</th><th>Quality</th><th>Status</th></tr></thead><tbody id="analytics-rows"></tbody></table></div><p class="fine">The standard deviation is the population standard deviation of valid readings in the selected window. Invalid readings are excluded from numeric statistics.</p></article>
+  </section>
+
+  <section id="reports" class="page" hidden>
+    <p class="lead">Create an engineering summary from the stored readings. Export the matching measurement records to CSV or print the report.</p>
+    <article class="panel filters report-filters"><label>Instruments<select id="report-sensor"><option value="all">All instruments</option></select></label><label>Snapshot window<select id="report-limit"><option value="20">Latest 20</option><option value="50">Latest 50</option><option value="200" selected>Latest 200</option><option value="500">Latest 500</option><option value="5000">Latest 5,000</option></select></label><button class="primary" id="generate-report">Generate report</button></article>
+    <article class="panel report" id="report-print"><div class="report-heading"><div><span class="eyebrow">INSTRUPULSE X</span><h2>Engineering observation report</h2><p id="report-scope"></p></div><span class="badge neutral">SIMULATED</span></div><div class="quickstats" id="report-totals"></div><div class="table-wrap"><table><thead><tr><th>Instrument</th><th>Valid / total</th><th>Minimum</th><th>Maximum</th><th>Average</th><th>High</th><th>Invalid</th></tr></thead><tbody id="report-summary"></tbody></table></div><h3>Observations</h3><div id="report-observations"></div><p class="fine">High counts represent recorded values at or above their saved classroom thresholds, not distinct alarm events. All data are fictional and not for production use.</p></article>
+    <div class="form-actions"><a id="csv-export" class="primary button" href="/api/report.csv" download>↓ Export measurement CSV</a><button id="print-report" class="ghost">Print / Save as PDF</button></div>
+  </section>
+
+  <footer>InstruPulse X · Virtual plant classroom project · All values are simulated.</footer>
+</main></div><script src="/app.js"></script></body></html>
